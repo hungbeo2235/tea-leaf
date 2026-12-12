@@ -1,0 +1,25 @@
+# ==============================================================================
+# Cài đặt PyTorch & TorchVision (chọn 1 trong 2 lệnh dưới đây trước khi pip install -r)
+#
+# - Máy có GPU NVIDIA (CUDA 12.1):
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+#
+# - Máy chỉ dùng CPU:
+#   pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+# ==============================================================================
+
+# 1. Thư viện chạy ứng dụng Web cục bộ (web_app/server.py)
+torch>=2.5.1
+torchvision>=0.20.1
+timm==1.0.28
+Pillow==12.3.0
+
+# 2. Thư viện huấn luyện, đánh giá & ứng dụng Desktop
+numpy==2.2.6
+pandas
+scikit-learn==1.7.2
+matplotlib==3.10.9
+seaborn==0.13.2
+tqdm==4.69.1
+split-folders==0.6.1
+opencv-python==5.0.0.93

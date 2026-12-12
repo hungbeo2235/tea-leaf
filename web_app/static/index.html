@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeaLeafBD — Chẩn đoán bệnh lá chè</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Chuyển tới nội dung chính</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">TeaLeafBD</h1>
+          <p class="brand-sub">Chẩn đoán bệnh &amp; sâu hại lá chè · Swin-Tiny</p>
+        </div>
+      </div>
+
+      <nav class="mode-switch" aria-label="Chế độ chẩn đoán">
+        <button type="button" class="mode-btn is-active" id="btn-mode-image" data-mode="image" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+          </svg>
+          <span>Phân tích ảnh</span>
+        </button>
+        <button type="button" class="mode-btn" id="btn-mode-camera" data-mode="camera" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+            <rect x="2" y="6" width="14" height="12" rx="2" />
+          </svg>
+          <span>Camera Real-time HD</span>
+        </button>
+      </nav>
+
+      <div class="system-pill" id="system-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="system-status-text">Đang kiểm tra mô hình...</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="workspace">
+    <!-- Cột trái: Vùng quan sát ảnh hoặc luồng Camera HD -->
+    <section class="stage-panel" aria-label="Khu vực quan sát mẫu lá">
+      <!-- Chế độ ảnh tĩnh -->
+      <div id="panel-image" class="stage-card">
+        <div class="stage-header">
+          <div>
+            <h2 class="panel-heading">Mẫu ảnh kiểm tra</h2>
+            <p class="panel-caption">Tải ảnh chụp lá chè (JPG, PNG, BMP, WebP) để phân tích chi tiết</p>
+          </div>
+          <div class="stage-actions">
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/bmp,image/webp" hidden />
+            <button type="button" class="btn btn-primary" id="btn-pick-file">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <span>Chọn ảnh từ máy</span>
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-image" disabled>Xóa ảnh</button>
+          </div>
+        </div>
+
+        <div
+          id="dropzone"
+          class="viewport dropzone"
+          tabindex="0"
+          role="button"
+          aria-label="Kéo thả ảnh lá chè vào đây hoặc nhấn Enter để chọn tệp"
+        >
+          <div id="empty-drop-hint" class="drop-placeholder">
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                <path d="M12 12v9" />
+                <path d="m16 16-4-4-4 4" />
+              </svg>
+            </div>
+            <p class="drop-title">Kéo thả ảnh lá chè vào đây hoặc bấm “Chọn ảnh từ máy”</p>
+            <p class="drop-sub">Hỗ trợ dán trực tiếp ảnh từ clipboard (Ctrl + V) · Đường dẫn tiếng Việt có dấu</p>
+          </div>
+
+          <img id="preview-image" class="preview-image is-hidden" alt="Ảnh lá chè đang được kiểm tra" />
+
+          <div id="image-loading" class="loading-overlay is-hidden" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Đang suy luận Swin-Tiny...</span>
+          </div>
+        </div>
+
+        <div class="stage-meta" id="image-meta">
+          <span>Chưa chọn tệp ảnh</span>
+        </div>
+      </div>
+
+      <!-- Chế độ Camera Real-time HD -->
+      <div id="panel-camera" class="stage-card is-hidden">
+        <div class="stage-header">
+          <div>
+            <h2 class="panel-heading">Quét Camera trực tiếp (HD 1280×720)</h2>
+            <p class="panel-caption">Đưa lá chè vào giữa khung hình để hệ thống nhận diện liên tục</p>
+          </div>
+          <div class="stage-actions">
+            <button type="button" class="btn btn-primary" id="btn-camera-toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3" />
+              </svg>
+              <span>Bật Camera HD</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-camera-snapshot" disabled>Chụp &amp; giữ khung</button>
+          </div>
+        </div>
+
+        <div class="viewport camera-viewport">
+          <video id="camera-video" class="camera-video is-hidden" autoplay playsinline muted></video>
+          <canvas id="camera-canvas" hidden></canvas>
+
+          <div id="camera-placeholder" class="drop-placeholder">
+            <div class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+            </div>
+            <p class="drop-title">Camera chưa được kích hoạt</p>
+            <p class="drop-sub">Nhấn “Bật Camera HD” và cấp quyền truy cập webcam cho trình duyệt</p>
+          </div>
+
+          <div id="camera-hud" class="camera-hud is-hidden" aria-live="polite">
+            <span class="hud-dot" aria-hidden="true"></span>
+            <span class="hud-label" id="hud-label">Đang chờ khung hình...</span>
+            <span class="hud-score tabular" id="hud-score">--%</span>
+          </div>
+        </div>
+
+        <div class="camera-controls">
+          <label class="control-field">
+            <span>Nguồn camera</span>
+            <select id="camera-select" aria-label="Chọn thiết bị camera">
+              <option value="">Mặc định của máy</option>
+            </select>
+          </label>
+          <label class="control-field">
+            <span>Chu kỳ quét</span>
+            <select id="scan-interval" aria-label="Chu kỳ suy luận camera">
+              <option value="350">Nhanh (350 ms)</option>
+              <option value="650" selected>Cân bằng (650 ms)</option>
+              <option value="1200">Tiết kiệm (1200 ms)</option>
+            </select>
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-camera-pause" disabled>Tạm dừng quét</button>
+        </div>
+      </div>
+
+      <!-- Lịch sử kiểm tra trong phiên -->
+      <div class="history-card" aria-label="Lịch sử mẫu vừa kiểm tra">
+        <div class="history-head">
+          <h3 class="history-title">Mẫu vừa kiểm tra trong phiên</h3>
+          <span class="history-count tabular" id="history-count">0 mẫu</span>
+        </div>
+        <div id="history-strip" class="history-strip">
+          <p class="history-empty">Chưa có lượt chẩn đoán nào. Ảnh tải lên hoặc khung hình đã chụp sẽ lưu tạm tại đây.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cột phải: Kết quả chẩn đoán & Hồ sơ bệnh học -->
+    <aside class="dossier-panel" aria-label="Kết quả chẩn đoán và thông tin bệnh">
+      <div id="error-banner" class="alert-banner is-hidden" role="alert"></div>
+
+      <!-- Trạng thái chờ ban đầu -->
+      <div id="result-empty" class="dossier-card empty-dossier">
+        <h2 class="panel-heading">Sẵn sàng chẩn đoán 7 trạng thái lá chè</h2>
+        <p class="dossier-lead">
+          Tải một ảnh lá chè hoặc bật Camera HD để xem kết quả phân loại, biểu đồ xác suất 7 lớp và hướng dẫn nhận biết — phòng trừ chi tiết.
+        </p>
+
+        <div class="catalog-block">
+          <h3 class="section-label">Tra cứu nhanh danh mục 7 lớp</h3>
+          <p class="catalog-hint">Nhấn vào từng mục bên dưới để xem trước hồ sơ bệnh học:</p>
+          <div id="class-catalog" class="catalog-grid"></div>
+        </div>
+      </div>
+
+      <!-- Trạng thái có kết quả -->
+      <div id="result-content" class="is-hidden">
+        <article class="dossier-card verdict-card" id="verdict-card">
+          <div class="verdict-top">
+            <span class="severity-badge" id="verdict-badge">Trạng thái</span>
+            <span class="latency-chip tabular" id="verdict-latency">-- ms</span>
+          </div>
+
+          <h2 class="verdict-title" id="verdict-vi-name">---</h2>
+          <p class="verdict-sub">
+            <span id="verdict-en-name">---</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <em id="verdict-sci-name">---</em>
+          </p>
+
+          <div class="confidence-row">
+            <div class="confidence-metric">
+              <span class="metric-label">Độ tin cậy mô hình</span>
+              <strong class="metric-value tabular" id="verdict-confidence">0.00%</strong>
+            </div>
+            <div class="confidence-bar-track" aria-hidden="true">
+              <div class="confidence-bar-fill" id="verdict-bar"></div>
+            </div>
+          </div>
+
+          <p id="ambiguity-note" class="ambiguity-note is-hidden"></p>
+        </article>
+
+        <!-- Phân phối xác suất 7 lớp -->
+        <article class="dossier-card">
+          <div class="card-header-inline">
+            <h3 class="section-heading">Phân phối xác suất 7 phân lớp</h3>
+            <span class="meta-muted" id="verdict-category">---</span>
+          </div>
+          <div id="prob-list" class="prob-list"></div>
+        </article>
+
+        <!-- Thông tin bệnh học & khuyến nghị -->
+        <article class="dossier-card pathology-card">
+          <div class="card-header-inline">
+            <h3 class="section-heading">Thông tin bệnh học &amp; khuyến nghị</h3>
+            <span class="meta-muted" id="severity-text">---</span>
+          </div>
+
+          <p class="pathology-summary" id="disease-summary"></p>
+
+          <div class="info-group">
+            <h4 class="info-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <span>Triệu chứng nhận biết trên lá</span>
+            </h4>
+            <ul class="info-list" id="disease-symptoms"></ul>
+          </div>
+
+          <div class="info-group">
+            <h4 class="info-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="M20 12h2" />
+                <path d="m19.07 4.93-1.41 1.41" />
+                <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+                <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
+              </svg>
+              <span>Điều kiện phát sinh &amp; lây lan</span>
+            </h4>
+            <ul class="info-list" id="disease-conditions"></ul>
+          </div>
+
+          <div class="info-group">
+            <h4 class="info-heading">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+              <span>Biện pháp phòng trừ &amp; xử lý</span>
+            </h4>
+            <ul class="info-list" id="disease-management"></ul>
+          </div>
+
+          <p class="disclaimer">
+            Lưu ý: Kết quả từ Swin-Tiny dùng để hỗ trợ sàng lọc nhanh; trước khi phun thuốc quy mô lớn cần đối chiếu thêm tình trạng thực tế tại vườn.
+          </p>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

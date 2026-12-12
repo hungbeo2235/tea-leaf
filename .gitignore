@@ -1,0 +1,47 @@
+# Python & virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Model weights (>100 MB) & checkpoints
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.zip
+
+# Large datasets (keep samples/ and assets/)
+data_goc/
+dataset/
+dataset_split/
+!samples/
+!assets/
+
+# Ensure class mapping is tracked
+!output/
+!output/final/
+!output/final/class_indices.json
+
+# Personal reports & documents
+*.doc
+*.docx
+*.pdf
+*.pptx
+word/
+
+# Environment variables & OS/IDE junk
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

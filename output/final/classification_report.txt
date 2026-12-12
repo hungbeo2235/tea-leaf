@@ -1,0 +1,13 @@
+                        precision    recall  f1-score   support
+
+1. Tea algal leaf spot     0.9474    0.9290    0.9381       155
+       2. Brown Blight     0.9276    0.8924    0.9097       158
+        3. Gray Blight     0.9299    0.9542    0.9419       153
+         4. Helopeltis     0.9677    0.9836    0.9756       183
+         5. Red spider     0.9722    1.0000    0.9859       175
+    6. Green mirid bug     0.9735    0.9534    0.9634       193
+       7. Healthy leaf     0.9940    1.0000    0.9970       166
+
+              accuracy                         0.9603      1183
+             macro avg     0.9589    0.9590    0.9588      1183
+          weighted avg     0.9601    0.9603    0.9601      1183
