@@ -141,7 +141,7 @@ pip install -r requirements.txt
 
 Tệp `best_swin_tea_leaf.pth` (~105 MB) vượt giới hạn 100 MB của GitHub nên được lưu ở mục **GitHub Releases**:
 
-1. Tải `best_swin_tea_leaf.pth` tại: `<LINK_GITHUB_RELEASE>`
+1. Tải `best_swin_tea_leaf.pth` tại: `<https://github.com/hungbeo2235/tea-leaf/releases/tag/v1.0.0>`(mô hình ở phần Releases của dự án tea-leaf)
 2. Đặt tệp vào đúng vị trí: `output/final/best_swin_tea_leaf.pth`
 
 ### Bước 4: Khởi chạy ứng dụng Web cục bộ

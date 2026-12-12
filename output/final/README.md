@@ -4,7 +4,7 @@ Tệp trọng số đã huấn luyện `best_swin_tea_leaf.pth` (~105 MB) vượ
 
 ## Cách cài đặt
 
-1. Tải tệp `best_swin_tea_leaf.pth` từ mục **GitHub Releases**: `<LINK_GITHUB_RELEASE>`
+1. Tải tệp `best_swin_tea_leaf.pth` từ mục **GitHub Releases**: `[Trang tải trọng số Swin-Tiny v1.0.0](https://github.com/hungbeo2235/tea-leaf/releases/tag/v1.0.0)`
 2. Đặt tệp vào đúng thư mục này:
 
 ```text
